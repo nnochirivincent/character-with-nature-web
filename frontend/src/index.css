@@ -78,17 +78,16 @@ a { color: inherit; text-decoration: none; }
 
 /* ===== Hero ===== */
 .hero-banner { position: relative; overflow: hidden; background: var(--cream); padding: 0 0 32px; }
+
+/* Text and image side by side; the image fills the space right up to the text */
 .hero-top {
-  position: relative; isolation: isolate;
-  display: flex; align-items: center;
-  min-height: 440px; padding: 44px 0 40px;
+  display: flex; flex-direction: row-reverse; align-items: center; gap: 28px;
+  max-width: 1160px; margin: 0 auto; padding: 44px 24px 40px;
 }
-.hero-top > .wrap { position: relative; z-index: 1; width: 100%; }
+.hero-top > .wrap { flex: 0 1 540px; min-width: 0; margin: 0; padding: 0; width: auto; }
+.hero-content { max-width: none; }
 
-/* Text sits directly on the page (no box) */
-.hero-content { max-width: min(560px, 56%); }
-
-/* Smaller image, fully showing, with the soft rounded fade */
+/* Bigger image, fully showing, with the soft rounded fade */
 .hero-media {
   --shape:
     radial-gradient(ellipse 66% 50% at 66% 50%, #000 52%, transparent 100%),
@@ -96,8 +95,7 @@ a { color: inherit; text-decoration: none; }
     radial-gradient(ellipse 30% 30% at 30% 70%, #000 38%, transparent 100%),
     radial-gradient(ellipse 40% 40% at 86% 24%, #000 50%, transparent 100%),
     radial-gradient(ellipse 40% 40% at 84% 78%, #000 50%, transparent 100%);
-  position: absolute; z-index: 0; right: 0; top: 50%; transform: translateY(-50%);
-  width: 36%;
+  position: relative; flex: 1 1 480px; min-width: 0; max-width: 640px;
   -webkit-mask-image: var(--shape);
   mask-image: var(--shape);
 }
@@ -390,12 +388,11 @@ a { color: inherit; text-decoration: none; }
   }
   .nav-links.open { display: flex; }
 
-  /* Hero: text first, smaller image below */
+  /* Hero: text first, image below */
   .hero-banner { padding-bottom: 24px; }
-  .hero-top { flex-direction: column; align-items: stretch; min-height: 0; padding: 24px 0 0; }
-  .hero-top > .wrap { order: 1; }
-  .hero-content { max-width: none; }
-  .hero-media { position: relative; right: auto; top: auto; transform: none; order: 2; width: 72%; margin: 8px auto 0; }
+  .hero-top { flex-direction: column; align-items: stretch; gap: 8px; padding: 24px 24px 0; }
+  .hero-top > .wrap { order: 1; flex: none; width: 100%; }
+  .hero-media { order: 2; flex: none; width: 82%; max-width: none; margin: 8px auto 0; }
   .hero-sub { font-size: 19px; }
   .hero-lead { font-size: 17px; }
   .hero-quote blockquote { font-size: 17px; }
