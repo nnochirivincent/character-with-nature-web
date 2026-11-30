@@ -47,6 +47,7 @@ export default function App() {
           <Route path="/pilot-access" element={<ComingSoon title="Pilot Access" />} />
           <Route path="/login" element={<ComingSoon title="Log In" />} />
           <Route path="*" element={<ComingSoon title="Page not found" />} />
+          <Route path="/programmes/ages-13-15" element={<ComingSoon title="Ages 13–15" />} />
         </Routes>
       </main>
       <Footer />

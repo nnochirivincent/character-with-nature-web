@@ -62,7 +62,8 @@ export default function FourLaws() {
       <div className="wrap">
         <ScrollReveal>
           <header className="section-head">
-            <h2 id="laws-title">Four Laws. Everyday discoveries.</h2>
+            <p className="laws-eyebrow">Discovering deeper meaning in the natural world</p>
+            <h2 id="laws-title">Four Laws in Nature. Everyday discoveries.</h2>
             <p>
               CWN explores four Laws as a spiritual framework for reflecting on how we live,
               choose and grow.
@@ -70,12 +71,12 @@ export default function FourLaws() {
           </header>
         </ScrollReveal>
 
-        <ul className="law-grid">
-          {LAWS.map(({ id, title, reveal, icon }, index) => {
-            const open = openId === id;
-            return (
-              <li key={id} className={`law${open ? ' open' : ''}`}>
-                <ScrollReveal delay={index * 100}>
+        <ScrollReveal delay={60}>
+          <ul className="law-grid">
+            {LAWS.map(({ id, title, reveal, icon }) => {
+              const open = openId === id;
+              return (
+                <li key={id} className={`law${open ? ' open' : ''}`}>
                   <button
                     id={`${id}-btn`}
                     className="law-trigger"
@@ -103,11 +104,26 @@ export default function FourLaws() {
                       </Link>
                     </div>
                   )}
-                </ScrollReveal>
-              </li>
-            );
-          })}
-        </ul>
+                </li>
+              );
+            })}
+          </ul>
+        </ScrollReveal>
+
+        <ScrollReveal delay={100}>
+          <div className="laws-more">
+            <div>
+              <h3>From understanding Nature’s Laws to growing in character</h3>
+              <p>
+                Explore how the Laws help children develop qualities such as wisdom, integrity,
+                compassion and gratitude.
+              </p>
+            </div>
+            <Link to="/approach#character-development" className="btn btn-primary">
+              Explore the Laws &amp; Character Development
+            </Link>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

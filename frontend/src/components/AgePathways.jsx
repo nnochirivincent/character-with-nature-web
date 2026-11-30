@@ -23,6 +23,13 @@ const PROGRAMMES = [
     status: 'First pilot',
     pilot: true,
   },
+  {
+    range: '13–15',
+    path: '/programmes/ages-13-15',
+    copy: 'Deeper exploration of inner life, independent choices, relationships and responsibility.',
+    status: 'Planned',
+    pilot: false,
+  },
 ];
 
 export default function AgePathways() {
@@ -39,10 +46,10 @@ export default function AgePathways() {
           </header>
         </ScrollReveal>
 
-        <ul className="age-grid">
-          {PROGRAMMES.map(({ range, path, copy, status, pilot }, index) => (
-            <li key={path}>
-              <ScrollReveal delay={index * 110}>
+        <ScrollReveal delay={60}>
+          <ul className="age-grid">
+            {PROGRAMMES.map(({ range, path, copy, status, pilot }) => (
+              <li key={path}>
                 <Link to={path} className={`age-card${pilot ? ' is-pilot' : ''}`}>
                   <span className="age-label">Ages</span>
                   <span className="age-range">{range}</span>
@@ -54,10 +61,10 @@ export default function AgePathways() {
                     </span>
                   </span>
                 </Link>
-              </ScrollReveal>
-            </li>
-          ))}
-        </ul>
+              </li>
+            ))}
+          </ul>
+        </ScrollReveal>
       </div>
     </section>
   );
