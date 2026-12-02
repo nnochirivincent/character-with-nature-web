@@ -65,67 +65,7 @@ export default function Resources() {
           </div>
         </ScrollReveal>
 
-        {SHOW_PREVIEWS && (
-          <ScrollReveal delay={100}>
-            <p className="previews-label">A first look at the resources</p>
-            <div className="previews">
-              {/* Story preview */}
-              <article className="pv" aria-label="Sample illustrated story page">
-                <span className="pv-sample">Sample preview</span>
-                <svg viewBox="0 0 300 120" className="pv-svg" role="img" aria-label="Illustration of a sunflower growing beside a seed">
-                  <rect width="300" height="120" fill="#f6e7b8" />
-                  <circle cx="238" cy="30" r="16" fill="#f3b53f" opacity=".85" />
-                  <path d="M0 92 C60 80 120 84 180 92 S270 96 300 88 V120 H0Z" fill="#6b4a2e" />
-                  <path d="M84 92 V50" stroke="#3f7a3a" strokeWidth="4" strokeLinecap="round" />
-                  <path d="M84 72 C66 68 60 58 62 52 C74 54 82 62 84 72Z" fill="#4d8f45" />
-                  <g transform="translate(84 38)">
-                    {PETALS.map((a) => (
-                      <ellipse key={a} cx="0" cy="-13" rx="5" ry="10" fill="#f3b53f" transform={`rotate(${a})`} />
-                    ))}
-                    <circle r="8" fill="#5a3b1e" />
-                  </g>
-                  <ellipse cx="170" cy="98" rx="10" ry="4.5" fill="#2b2a28" />
-                  <path d="M162 98 C168 96 174 96 179 98" stroke="#d9d4c8" strokeWidth="1.6" fill="none" />
-                </svg>
-                <div className="pv-body">
-                  <span className="pv-type">Illustrated story</span>
-                  <strong className="pv-title">One becomes many</strong>
-                  <span className="pv-text">
-                    A single seed went into the soil. Look closely at the centre…
-                  </span>
-                </div>
-              </article>
-
-              {/* Exploration preview */}
-              <article className="pv" aria-label="Sample nature exploration card">
-                <span className="pv-sample">Sample preview</span>
-                <div className="pv-card-top">
-                  <span className="pv-type">Nature exploration</span>
-                  <strong className="pv-title">Look closer at a seed</strong>
-                </div>
-                <ol className="pv-steps">
-                  <li>Find a seed or a seed head outdoors.</li>
-                  <li>Look closely. What do you notice?</li>
-                  <li>Draw it in your journal.</li>
-                </ol>
-              </article>
-
-              {/* Adult guide preview */}
-              <article className="pv" aria-label="Sample parent and educator guide page">
-                <span className="pv-sample">Sample preview</span>
-                <div className="pv-doc-head">Parent &amp; educator guide</div>
-                <div className="pv-body">
-                  <strong className="pv-title">The unseen law of sowing</strong>
-                  <div className="pv-lines" aria-hidden="true"><i /><i /><i /></div>
-                  <span className="pv-sub">Preparation notes</span>
-                  <div className="pv-lines" aria-hidden="true"><i /><i /></div>
-                  <span className="pv-sub">Conversation starters</span>
-                  <div className="pv-lines" aria-hidden="true"><i /><i /></div>
-                </div>
-              </article>
-            </div>
-          </ScrollReveal>
-        )}
+       
 
         <ScrollReveal delay={140}>
           <Link to="/guidance" className="btn btn-gold">
