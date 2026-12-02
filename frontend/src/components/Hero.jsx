@@ -1,3 +1,4 @@
+
 import { Link } from 'react-router-dom';
 import heroImage from '../assets/hero.jpg';
 
@@ -20,7 +21,9 @@ export default function Hero() {
               For families, homeschoolers, schools, forest schools and children’s groups
             </p>
 
-            <h1>Nurturing character and spiritual growth through Nature</h1>
+            <h1>
+              Nurturing character and spiritual growth through Nature
+            </h1>
 
             <p className="hero-sub">
               Character with Nature<sup>®</sup> is a nature-based character and spiritual
