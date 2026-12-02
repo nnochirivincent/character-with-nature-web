@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import sunflower from '../assets/sunflower.jpg'; // if your file is a .png, change this to sunflower.png
+import sunflower from '../assets/sunflower.jpg';
 import ScrollReveal from './ScrollReveal';
 
 // left/top place each label around the picture (percentages of the picture).
@@ -11,8 +11,8 @@ const STAGES = [
     heading: 'One becomes many.',
     body:
       'A single seed went into the soil. Look closely at the centre: hundreds of the exact sunflower seeds have grown. In nature every harvest multiples what was originally planted.',
-    left: '18%',
-    top: '41%',
+    left: '20%',
+    top: '84%',
   },
   {
     id: 'connect',
@@ -29,8 +29,8 @@ const STAGES = [
     heading: 'What will you sow?',
     body:
       'Unlike a seed, you get to choose what you plant. Think of one moment you will face today: if your response were to return to you a hundredfold, what would you choose to bring to it?',
-    left: '83%',
-    top: '77%',
+    left: '84%',
+    top: '82%',
   },
 ];
 
@@ -43,18 +43,24 @@ export default function Discovery() {
       <div className="wrap">
         <ScrollReveal>
           <header className="sun-head">
-            <h2 id="sun-title">A discovery in Nature. A deeper discovery within.</h2>
-            <p className="sun-intro">
-              Look closer. What might the visible world help children discover about the
-              unseen—and how it shapes their lives?
-            </p>
-            <p className="sun-explain">
-              See how children discover a pattern in Nature, connect it to their inner lives,
-              and explore how to live in harmony with the principle it reveals.
-            </p>
-            <p className="sun-instruction">
-              Pause and notice. Choose a discovery point and see where it leads.
-            </p>
+            <h2 id="sun-title">
+              A discovery in Nature.
+              <br />
+              A deeper discovery within.
+            </h2>
+            <div className="sun-copy">
+              <p className="sun-intro">
+                Look closer. What might the visible world help children discover about the
+                unseen—and how it shapes their lives?
+              </p>
+              <p className="sun-explain">
+                See how children discover a pattern in Nature, connect it to their inner lives,
+                and explore how to live in harmony with the principle it reveals.
+              </p>
+              <p className="sun-instruction">
+                Pause and notice. Choose a discovery point and see where it leads.
+              </p>
+            </div>
           </header>
         </ScrollReveal>
 
@@ -79,17 +85,17 @@ export default function Discovery() {
               <div className="sun-stage">
                 <img
                   src={sunflower}
-                  alt="A sunflower in bloom beside a single sunflower seed resting on soil"
+                  alt="A sunflower in bloom with a bee, growing in the soil"
                   className="sun-img"
                   loading="lazy"
                   decoding="async"
                 />
               </div>
 
-              {/* Magnifier and marker (Discover only) */}
-              <svg className="sun-line" viewBox="0 0 100 64.52" preserveAspectRatio="none" aria-hidden="true">
-                <circle cx="45.6" cy="31.8" r="1.6" fill="none" stroke="currentColor" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
-                <line x1="47.2" y1="31" x2="54.2" y2="27.6" stroke="currentColor" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
+              {/* Magnifier and marker (Discover only): a sharp close-up of the seed-filled centre */}
+              <svg className="sun-line" viewBox="0 0 100 66.67" preserveAspectRatio="none" aria-hidden="true">
+                <circle cx="40" cy="32" r="1.6" fill="none" stroke="currentColor" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
+                <line x1="41.5" y1="31" x2="47.5" y2="27.5" stroke="currentColor" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
               </svg>
               <div
                 className="sun-lens"

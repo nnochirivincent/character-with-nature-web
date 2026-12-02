@@ -24,8 +24,8 @@ const PROGRAMMES = [
     pilot: true,
   },
   {
-    range: '13–15',
-    path: '/programmes/ages-13-15',
+    range: '13–16',
+    path: '/programmes/ages-13-16',
     copy: 'Deeper exploration of inner life, independent choices, relationships and responsibility.',
     status: 'Planned',
     pilot: false,

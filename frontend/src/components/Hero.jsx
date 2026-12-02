@@ -57,10 +57,15 @@ export default function Hero() {
       <div className="wrap">
         <ScrollReveal delay={160}>
           <figure className="hero-quote">
-            <blockquote>
-              Nature in its perfection in accordance with the Laws of Creation is the most
-              beautiful gift that God gave His creatures! First thoroughly get to know Nature, …
-              and then it will be possible for you to become human beings again…
+                       <blockquote>
+              <span className="q-line">
+                Nature in its perfection in accordance with the Laws of Creation is the most
+                beautiful gift that God gave His creatures!
+              </span>
+              <span className="q-line q-second">
+                First thoroughly get to know Nature, … and then it will be possible for you to
+                become human beings again…
+              </span>
             </blockquote>
             <figcaption>— Abd-ru-shin</figcaption>
           </figure>
