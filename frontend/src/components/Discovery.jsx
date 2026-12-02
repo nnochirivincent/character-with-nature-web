@@ -1,8 +1,5 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import sunflower from '../assets/sunflower-hd.jpg';
-import zoomImg from '../assets/sunflower-zoom.jpg';
-import ScrollReveal from './ScrollReveal';
 
 // left/top place each label around the picture (percentages of the picture).
 const STAGES = [
