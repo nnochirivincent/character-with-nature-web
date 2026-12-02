@@ -3,7 +3,7 @@ import ScrollReveal from './ScrollReveal';
 
 // Previews are layout placeholders. Set to false to hide them, or replace them
 // with approved CWN materials, before public launch.
-const SHOW_PREVIEWS = true;
+const SHOW_PREVIEWS = false;
 
 const CHILDREN = [
   'Illustrated stories and short, age-appropriate videos introducing the Laws',

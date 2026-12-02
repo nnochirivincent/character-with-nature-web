@@ -169,23 +169,46 @@ a { color: inherit; text-decoration: none; }
 .sun-grid > * { min-width: 0; }
 .sun-tabs { display: none; }
 
-/* Picture. --cx/--cy = flower centre (zoom point); --tx/--ty = the spot the magnifier shows;
-   --lx/--ly = where the magnifier sits. */
+/* Picture: the full photo and the close-up are separate, native-resolution images
+   (never an enlarged copy), so both stay sharp. --lx/--ly = where the magnifier sits. */
 .sun-visual {
-  --cx: 44%; --cy: 43.5%; --tx: 44.3%; --ty: 43.4%; --lx: 63%; --ly: 36%;
+  --lx: 63%; --ly: 36%;
   position: relative; overflow: hidden; aspect-ratio: 3 / 2;
   border-radius: 16px; background: #d8c98c;
   border: 1px solid rgba(227, 184, 120, .7);
   box-shadow: 0 14px 30px rgba(15, 61, 46, .14);
 }
 .sun-stage {
-  position: absolute; inset: 0; transform-origin: var(--cx) var(--cy);
-  transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+  position: absolute; inset: 0; transform-origin: 44% 43.5%;
+  transition: transform .6s cubic-bezier(.22, 1, .36, 1), opacity .5s ease;
 }
 .sun-visual[data-stage='discover'] .sun-stage { transform: scale(1); }
-.sun-visual[data-stage='connect'] .sun-stage { transform: scale(2.4); }
 .sun-visual[data-stage='create'] .sun-stage { transform: scale(1.3); }
-.sun-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sun-visual[data-stage='connect'] .sun-stage { transform: scale(1); opacity: 0; }
+.sun-img, .sun-zoom { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: auto; }
+
+/* Connect: a gentle fade into the sharp close-up of the seed-filled centre */
+.sun-zoom {
+  position: absolute; inset: 0; opacity: 0; transform: scale(1.04); pointer-events: none;
+  transition: opacity .5s ease, transform .9s cubic-bezier(.22, 1, .36, 1);
+}
+.sun-visual[data-stage='connect'] .sun-zoom { opacity: 1; transform: none; }
+
+/* Magnifier (Discover): shows the sharp close-up inside a circle */
+.sun-lens {
+  position: absolute; left: var(--lx); top: var(--ly); width: 30%; aspect-ratio: 1; border-radius: 50%;
+  border: 3px solid var(--amber); background-repeat: no-repeat;
+  background-size: 300% auto; background-position: 50% 50%;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+  transform: translate(-50%, -50%) scale(.7); opacity: 0; pointer-events: none;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1), opacity .35s ease;
+}
+.sun-line {
+  position: absolute; inset: 0; width: 100%; height: 100%; color: var(--amber); pointer-events: none;
+  opacity: 0; transition: opacity .35s ease;
+}
+.sun-visual[data-stage='discover'] .sun-lens { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+.sun-visual[data-stage='discover'] .sun-line { opacity: 1; }
 
 /* Magnifier (Discover): a sharp, higher-detail close-up of the seed-filled centre */
 .sun-lens {

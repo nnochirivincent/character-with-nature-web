@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import sunflower from '../assets/sunflower.jpg';
+import sunflower from '../assets/sunflower-hd.jpg';
+import zoomImg from '../assets/sunflower-zoom.jpg';
 import ScrollReveal from './ScrollReveal';
 
 // left/top place each label around the picture (percentages of the picture).
@@ -82,24 +83,33 @@ export default function Discovery() {
             </div>
 
             <div className="sun-visual" data-stage={active}>
+              {/* Full photo at its native resolution */}
               <div className="sun-stage">
                 <img
                   src={sunflower}
                   alt="A sunflower in bloom with a bee, growing in the soil"
                   className="sun-img"
-                  loading="lazy"
                   decoding="async"
                 />
               </div>
 
-              {/* Magnifier and marker (Discover only): a sharp close-up of the seed-filled centre */}
+              {/* Sharp close-up of the seed-filled centre (Connect) */}
+              <img
+                src={zoomImg}
+                alt="Close-up of the tightly packed seed-filled centre of the sunflower"
+                className="sun-zoom"
+                aria-hidden={active !== 'connect'}
+                decoding="async"
+              />
+
+              {/* Magnifier and marker (Discover) */}
               <svg className="sun-line" viewBox="0 0 100 66.67" preserveAspectRatio="none" aria-hidden="true">
                 <circle cx="40" cy="32" r="1.6" fill="none" stroke="currentColor" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
                 <line x1="41.5" y1="31" x2="47.5" y2="27.5" stroke="currentColor" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
               </svg>
               <div
                 className="sun-lens"
-                style={{ backgroundImage: `url(${sunflower})` }}
+                style={{ backgroundImage: `url(${zoomImg})` }}
                 aria-hidden="true"
               />
 
