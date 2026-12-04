@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import sunflower from '../assets/sunflower-hd.jpg';
+import zoomImg from '../assets/sunflower-zoom.jpg';
 import ScrollReveal from './ScrollReveal';
 
 // left/top place each label around the picture (percentages of the picture).
@@ -100,7 +102,7 @@ export default function Discovery() {
                 decoding="async"
               />
 
-              {/* Magnifier and marker (Discover) */}
+              {/* Marker, line and magnifier circle (Discover) */}
               <svg className="sun-line" viewBox="0 0 100 66.67" preserveAspectRatio="none" aria-hidden="true">
                 <circle cx="40" cy="32" r="1.6" fill="none" stroke="currentColor" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
                 <line x1="41.5" y1="31" x2="47.5" y2="27.5" stroke="currentColor" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
