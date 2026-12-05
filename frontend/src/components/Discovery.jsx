@@ -45,9 +45,8 @@ export default function Discovery() {
         <ScrollReveal>
           <header className="sun-head">
             <h2 id="sun-title">
-              A discovery in Nature.
-              <br />
-              A deeper discovery within.
+              <span>A discovery in Nature.</span>
+              <span className="sun-h-second">A deeper discovery within.</span>
             </h2>
             <div className="sun-copy">
               <p className="sun-intro">
