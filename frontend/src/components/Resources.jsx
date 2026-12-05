@@ -47,7 +47,8 @@ export default function Resources() {
           <div className="guide-intro">
             <header className="section-head">
               <h2 id="guidance-title">
-                A growing library for discovery, reflection and everyday life.
+                <span className="h-line">A growing library for discovery,</span>{' '}
+                <span className="h-line">reflection and everyday life.</span>
               </h2>
               <p>
                 We’re developing stories, videos, nature explorations and creative resources that

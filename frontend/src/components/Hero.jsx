@@ -19,8 +19,8 @@ export default function Hero() {
         <div className="wrap">
           <div className="hero-content">
             <ScrollReveal>
-              <p className="hero-eyebrow">
-                For families, homeschoolers, schools, forest schools and children’s groups
+                           <p className="hero-eyebrow">
+                For families, homeschoolers, schools, forest schools and children’s&nbsp;groups
               </p>
             </ScrollReveal>
 

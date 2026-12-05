@@ -63,7 +63,10 @@ export default function FourLaws() {
         <ScrollReveal>
           <header className="section-head">
             <p className="laws-eyebrow">Discovering deeper meaning in the natural world</p>
-            <h2 id="laws-title">Four Laws in Nature. Everyday discoveries.</h2>
+              <h2 id="laws-title">
+                <span className="h-line">Four Laws in Nature.</span>{' '}
+                <span className="h-line">Everyday discoveries.</span>
+              </h2> 
             <p>
               CWN explores four Laws as a spiritual framework for reflecting on how we live,
               choose and grow.
