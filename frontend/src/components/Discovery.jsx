@@ -1,15 +1,8 @@
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import sunflower from '../assets/sunflower-hd.jpg';
-import zoomImg from '../assets/sunflower-zoom.jpg';
+import discoverImg from '../assets/sunflower-discover.jpg';
+import createImg from '../assets/sunflower-create.jpg';
 import ScrollReveal from './ScrollReveal';
-
-// Optional images: the section works until these files are added to src/assets
-// (seed.png / seed.webp / seed.jpg and sowing.png / sowing.webp / sowing.jpg).
-const seedFiles = import.meta.glob('../assets/seed.{png,webp,jpg}', { eager: true, import: 'default' });
-const sowFiles = import.meta.glob('../assets/sowing.{png,webp,jpg}', { eager: true, import: 'default' });
-const seedSrc = Object.values(seedFiles)[0];
-const sowSrc = Object.values(sowFiles)[0];
 
 // Approved wording for each stage.
 const STAGES = [
@@ -43,18 +36,30 @@ const CONNECT = [
   { title: 'What returns to us', items: ['The consequences'] },
 ];
 
-function SeedPlaceholder() {
-  return (
-    <svg className="sun-seed" viewBox="0 0 120 60" aria-hidden="true">
-      <path d="M6 30 C26 6 80 4 114 30 C80 56 26 54 6 30 Z" fill="#2b2a28" />
-      <path d="M22 30 C46 22 76 22 100 30" stroke="#d9d4c8" strokeWidth="5" fill="none" strokeLinecap="round" opacity=".9" />
-    </svg>
-  );
-}
-
 export default function Discovery() {
   const [active, setActive] = useState('discover'); // Discover is shown first
+  const [seen, setSeen] = useState(false);          // starts the arrow once the section is on screen
+  const visualRef = useRef(null);
   const current = STAGES.find((s) => s.id === active);
+
+  useEffect(() => {
+    const el = visualRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setSeen(true);
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setSeen(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.4 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <section className="sun" aria-labelledby="sun-title">
@@ -99,38 +104,38 @@ export default function Discovery() {
                 ))}
               </div>
 
-              <div className="sun-visual" data-stage={active}>
-                {/* Sunflower: full in Discover, faint in Connect, behind the hand in Create */}
-                <div className="sun-stage">
-                  <img
-                    src={sunflower}
-                    alt="A sunflower in bloom with a bee, growing in the soil"
-                    className="sun-img"
-                    decoding="async"
-                  />
-                </div>
+              <div
+                className="sun-visual"
+                data-stage={active}
+                data-seen={seen ? 'yes' : 'no'}
+                ref={visualRef}
+              >
+                {/* Discover: the seed on the soil and the sunflower */}
+                <img
+                  className="sun-layer sun-img-discover"
+                  src={discoverImg}
+                  alt="A sunflower in bloom beside a single sunflower seed resting on the soil"
+                  aria-hidden={active !== 'discover'}
+                  decoding="async"
+                />
 
-                {/* Discover: the seed, an arrow to the flower's centre, then the magnified seed detail */}
-                {seedSrc ? (
-                  <img
-                    className="sun-seed"
-                    src={seedSrc}
-                    alt="A single sunflower seed resting on the soil"
-                    aria-hidden={active !== 'discover'}
-                    decoding="async"
-                  />
-                ) : (
-                  <SeedPlaceholder />
-                )}
-                <svg className="sun-overlay" viewBox="0 0 100 66.67" preserveAspectRatio="none" aria-hidden="true">
-                  <path className="ov-arrow" pathLength="1" d="M 19 52 C 24 41 32 34 40.6 30.4" />
-                  <path className="ov-head" d="M0 0 L-3.4 -1.8 L-3.4 1.8 Z" transform="translate(41.8 29.9) rotate(-22)" />
-                  <circle className="ov-ring" cx="44.3" cy="28.9" r="1.7" />
-                  <path className="ov-link" pathLength="1" d="M 46 28.3 L 52.2 25.7" />
+                {/* Create: the hand sowing a seed (fills the whole picture area) */}
+                <img
+                  className="sun-layer sun-img-create"
+                  src={createImg}
+                  alt="A hand sowing a sunflower seed into the soil, with a sunflower behind"
+                  aria-hidden={active !== 'create'}
+                  decoding="async"
+                />
+
+                {/* Discover: arrow from the seed to the flower, then the magnifier circle */}
+                <svg className="sun-overlay" viewBox="0 0 100 36.11" preserveAspectRatio="none" aria-hidden="true">
+                  <path className="ov-arrow" pathLength="1" d="M 22.5 29 C 31 22 42 20.5 52.4 17.3" />
+                  <path className="ov-head" d="M0 0 L-2.6 -1.4 L-2.6 1.4 Z" transform="translate(54.7 16.7) rotate(-16)" />
                 </svg>
                 <div
                   className="sun-lens"
-                  style={{ backgroundImage: `url(${zoomImg})` }}
+                  style={{ backgroundImage: `url(${discoverImg})` }}
                   aria-hidden="true"
                 />
 
@@ -140,8 +145,8 @@ export default function Discovery() {
                     <Fragment key={group.title}>
                       {i > 0 && (
                         <span className="cx-arrow cx-item" style={{ '--d': `${i * 0.5 - 0.25}s` }} aria-hidden="true">
-                          <svg viewBox="0 0 20 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M10 2v18M3 14l7 8 7-8" />
+                          <svg viewBox="0 0 24 20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M2 10h18M14 3l8 7-8 7" />
                           </svg>
                         </span>
                       )}
@@ -159,19 +164,6 @@ export default function Discovery() {
                     </Fragment>
                   ))}
                 </div>
-
-                {/* Create: the hand sowing a seed, with the sunflower behind it */}
-                {sowSrc ? (
-                  <img
-                    className="sun-sow"
-                    src={sowSrc}
-                    alt="A hand sowing a seed"
-                    aria-hidden={active !== 'create'}
-                    decoding="async"
-                  />
-                ) : (
-                  <p className="sun-sow-note">Hand sowing a seed (image to be added)</p>
-                )}
               </div>
             </div>
 
