@@ -1,7 +1,9 @@
+
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import discoverImg from '../assets/sunflower-discover.jpg';
 import createImg from '../assets/sunflower-create.jpg';
+import connectBg from '../assets/sunflower-connect-bg.jpeg';
 import ScrollReveal from './ScrollReveal';
 
 const STAGES = [
@@ -39,10 +41,12 @@ export default function Discovery() {
   const [seen, setSeen] = useState(false);
   const visualRef = useRef(null);
 
-  const currentStage = STAGES.find((stage) => stage.id === active) ?? STAGES[0];
+  const currentStage =
+    STAGES.find((stage) => stage.id === active) ?? STAGES[0];
 
   useEffect(() => {
     const target = visualRef.current;
+
     if (!target || typeof IntersectionObserver === 'undefined') {
       setSeen(true);
       return undefined;
@@ -69,17 +73,22 @@ export default function Discovery() {
           <header className="sun-head">
             <h2 id="sun-title">
               <span>A discovery in Nature.</span>
-              <span className="sun-h-second">A deeper discovery within.</span>
+              <span className="sun-h-second">
+                A deeper discovery within.
+              </span>
             </h2>
+
             <div className="sun-copy">
               <p className="sun-intro">
                 Look closer. What might the visible world help children discover about the
                 unseen—and how it shapes their lives?
               </p>
+
               <p className="sun-explain">
                 See how children discover a pattern in Nature, connect it to their inner lives,
                 and explore how to live in harmony with the principle it reveals.
               </p>
+
               <p className="sun-instruction">
                 Pause and notice. Choose a discovery point and see where it leads.
               </p>
@@ -93,6 +102,7 @@ export default function Discovery() {
               <div className="sun-tabs" role="group" aria-label="Discovery points">
                 {STAGES.map((stage) => {
                   const isSelected = active === stage.id;
+
                   return (
                     <button
                       key={stage.id}
@@ -140,6 +150,7 @@ export default function Discovery() {
                     pathLength="1"
                     d="M 22.5 29 C 31 22 42 20.5 52.4 17.3"
                   />
+
                   <path
                     className="ov-head"
                     d="M0 0 L-2.6 -1.4 L-2.6 1.4 Z"
@@ -153,7 +164,13 @@ export default function Discovery() {
                   aria-hidden="true"
                 />
 
-                <div className="cx" aria-hidden={active !== 'connect'}>
+                <div
+                  className="cx"
+                  aria-hidden={active !== 'connect'}
+                  style={{
+                    '--cx-sunflower-bg': `url("${connectBg}")`,
+                  }}
+                >
                   {CONNECT.map((group, groupIndex) => (
                     <Fragment key={group.title}>
                       {groupIndex > 0 && (
@@ -174,15 +191,19 @@ export default function Discovery() {
                           </svg>
                         </span>
                       )}
+
                       <div
                         className="cx-group cx-item"
                         style={{ '--d': `${groupIndex * 0.5}s` }}
                       >
                         <span className="cx-title">{group.title}</span>
-                        <span className="cx-items">
+
+                        <span className={`cx-items${groupIndex === 0 ? ' cx-sow-items' : ''}`}>
                           {group.items.map((item, itemIndex) => (
                             <Fragment key={item}>
-                              {itemIndex > 0 && <i aria-hidden="true">·</i>}
+                              {groupIndex !== 0 && itemIndex > 0 && (
+                                <i aria-hidden="true">·</i>
+                              )}
                               <b>{item}</b>
                             </Fragment>
                           ))}
