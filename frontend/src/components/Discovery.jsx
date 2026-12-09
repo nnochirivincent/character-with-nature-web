@@ -10,7 +10,7 @@ const STAGES = [
     label: 'Discover',
     heading: 'One becomes many.',
     body:
-      'A single seed went into the soil. Look closely at the centre: hundreds of the exact sunflower seeds have grown. In nature every harvest multiples what was originally planted.',
+      'A single seed went into the soil. Look closely at the centre: hundreds of sunflower seeds of the same kind have grown.',
   },
   {
     id: 'connect',
