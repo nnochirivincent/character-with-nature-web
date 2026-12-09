@@ -1,4 +1,3 @@
-
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import discoverImg from '../assets/sunflower-discover.jpg';
