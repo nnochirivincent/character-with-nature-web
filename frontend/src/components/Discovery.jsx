@@ -4,7 +4,6 @@ import discoverImg from '../assets/sunflower-discover.jpg';
 import createImg from '../assets/sunflower-create.jpg';
 import ScrollReveal from './ScrollReveal';
 
-// Approved wording for each stage.
 const STAGES = [
   {
     id: 'discover',
@@ -29,7 +28,6 @@ const STAGES = [
   },
 ];
 
-// Connect: three groups that fade in about half a second apart.
 const CONNECT = [
   { title: 'What we sow', items: ['Thoughts', 'Words', 'Deeds'] },
   { title: 'What we shape', items: ['Our character', 'Our relationships'] },
@@ -37,28 +35,31 @@ const CONNECT = [
 ];
 
 export default function Discovery() {
-  const [active, setActive] = useState('discover'); // Discover is shown first
-  const [seen, setSeen] = useState(false);          // starts the arrow once the section is on screen
+  const [active, setActive] = useState('discover');
+  const [seen, setSeen] = useState(false);
   const visualRef = useRef(null);
-  const current = STAGES.find((s) => s.id === active);
+
+  const currentStage = STAGES.find((stage) => stage.id === active) ?? STAGES[0];
 
   useEffect(() => {
-    const el = visualRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
+    const target = visualRef.current;
+    if (!target || typeof IntersectionObserver === 'undefined') {
       setSeen(true);
       return undefined;
     }
-    const io = new IntersectionObserver(
+
+    const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setSeen(true);
-          io.disconnect();
+          observer.disconnect();
         }
       },
       { threshold: 0.4 }
     );
-    io.observe(el);
-    return () => io.disconnect();
+
+    observer.observe(target);
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -89,19 +90,21 @@ export default function Discovery() {
         <ScrollReveal delay={100}>
           <div className="sun-grid">
             <div className="sun-left">
-              {/* Buttons above the visual; the active one is dark green */}
               <div className="sun-tabs" role="group" aria-label="Discovery points">
-                {STAGES.map((s) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    className={`sun-tab${active === s.id ? ' on' : ''}`}
-                    aria-pressed={active === s.id}
-                    onClick={() => setActive(s.id)}
-                  >
-                    {s.label}
-                  </button>
-                ))}
+                {STAGES.map((stage) => {
+                  const isSelected = active === stage.id;
+                  return (
+                    <button
+                      key={stage.id}
+                      type="button"
+                      className={`sun-tab${isSelected ? ' on' : ''}`}
+                      aria-pressed={isSelected}
+                      onClick={() => setActive(stage.id)}
+                    >
+                      {stage.label}
+                    </button>
+                  );
+                })}
               </div>
 
               <div
@@ -110,7 +113,6 @@ export default function Discovery() {
                 data-seen={seen ? 'yes' : 'no'}
                 ref={visualRef}
               >
-                {/* Discover: the seed on the soil and the sunflower */}
                 <img
                   className="sun-layer sun-img-discover"
                   src={discoverImg}
@@ -119,7 +121,6 @@ export default function Discovery() {
                   decoding="async"
                 />
 
-                {/* Create: the hand sowing a seed (fills the whole picture area) */}
                 <img
                   className="sun-layer sun-img-create"
                   src={createImg}
@@ -128,34 +129,60 @@ export default function Discovery() {
                   decoding="async"
                 />
 
-                {/* Discover: arrow from the seed to the flower, then the magnifier circle */}
-                <svg className="sun-overlay" viewBox="0 0 100 36.11" preserveAspectRatio="none" aria-hidden="true">
-                  <path className="ov-arrow" pathLength="1" d="M 22.5 29 C 31 22 42 20.5 52.4 17.3" />
-                  <path className="ov-head" d="M0 0 L-2.6 -1.4 L-2.6 1.4 Z" transform="translate(54.7 16.7) rotate(-16)" />
+                <svg
+                  className="sun-overlay"
+                  viewBox="0 0 100 36.11"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    className="ov-arrow"
+                    pathLength="1"
+                    d="M 22.5 29 C 31 22 42 20.5 52.4 17.3"
+                  />
+                  <path
+                    className="ov-head"
+                    d="M0 0 L-2.6 -1.4 L-2.6 1.4 Z"
+                    transform="translate(54.7 16.7) rotate(-16)"
+                  />
                 </svg>
+
                 <div
                   className="sun-lens"
                   style={{ backgroundImage: `url(${discoverImg})` }}
                   aria-hidden="true"
                 />
 
-                {/* Connect: text and arrows built as separate website elements */}
                 <div className="cx" aria-hidden={active !== 'connect'}>
-                  {CONNECT.map((group, i) => (
+                  {CONNECT.map((group, groupIndex) => (
                     <Fragment key={group.title}>
-                      {i > 0 && (
-                        <span className="cx-arrow cx-item" style={{ '--d': `${i * 0.5 - 0.25}s` }} aria-hidden="true">
-                          <svg viewBox="0 0 24 20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                      {groupIndex > 0 && (
+                        <span
+                          className="cx-arrow cx-item"
+                          style={{ '--d': `${groupIndex * 0.5 - 0.25}s` }}
+                          aria-hidden="true"
+                        >
+                          <svg
+                            viewBox="0 0 24 20"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.4"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
                             <path d="M2 10h18M14 3l8 7-8 7" />
                           </svg>
                         </span>
                       )}
-                      <div className="cx-group cx-item" style={{ '--d': `${i * 0.5}s` }}>
+                      <div
+                        className="cx-group cx-item"
+                        style={{ '--d': `${groupIndex * 0.5}s` }}
+                      >
                         <span className="cx-title">{group.title}</span>
                         <span className="cx-items">
-                          {group.items.map((item, j) => (
+                          {group.items.map((item, itemIndex) => (
                             <Fragment key={item}>
-                              {j > 0 && <i aria-hidden="true">·</i>}
+                              {itemIndex > 0 && <i aria-hidden="true">·</i>}
                               <b>{item}</b>
                             </Fragment>
                           ))}
@@ -169,9 +196,9 @@ export default function Discovery() {
 
             <div className="sun-panel" aria-live="polite">
               <div className="sun-panel-inner">
-                <div className="sun-kicker">{current.label}</div>
-                <h3>{current.heading}</h3>
-                <p>{current.body}</p>
+                <div className="sun-kicker">{currentStage.label}</div>
+                <h3>{currentStage.heading}</h3>
+                <p>{currentStage.body}</p>
               </div>
             </div>
           </div>
